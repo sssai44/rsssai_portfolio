@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R S Shanmukha Sai | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+    <nav>
+        <a href="#hero" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-text">
+                <h1>R S Shanmukha Sai</h1>
+                <p class="subtitle"><span class="typing"></span></p>
+            </div>
+        </section>
+
+        <section id="about" class="content-section animate-on-scroll">
+            <h2>// About Me</h2>
+            <div class="about-container">
+                <img src="assets/Photograph.png" alt="R S Shanmukha Sai" class="profile-photo">
+                <p>
+                    Hi, I’m R S Shanmukha Sai — a final-year Computer Science Engineering student at PES University, passionate about building systems that work smart, scale well, and solve real-world problems. I love working at the intersection of AI, distributed systems, and real-time backend architectures. Whether it’s designing consensus-based systems using Raft, developing audio classification models to detect copyright violations, or building live Pub/Sub architectures — I thrive on creating things that actually work.
+                    <br><br>
+                    I am currently serving as a Teaching Assistant for the Digital Design and Computer Organization course, where I help my peers grasp core concepts. My research on AI-based music copyright identification was recently accepted for publication at the Springer **Future Technologies Conference (FTC 2025)** in Munich, Germany.
+                </p>
+            </div>
+        </section>
+
+        <section id="experience" class="content-section animate-on-scroll">
+            <h2>// Experience & Skills</h2>
+            <div class="experience-item">
+                <h3>Summer Research Intern</h3>
+                <p class="company">CODMAV Research Center | June 2024 - August 2024</p>
+                <ul>
+                    <li>Developed an RNN-based model to classify music as copyrighted or non-copyrighted, achieving 85% accuracy.</li>
+                    <li>Optimized audio feature extraction using Discrete Wavelet Transform (DWT), reducing processing time by 50%.</li>
+                    <li>Built a custom end-to-end pipeline integrating DWT-based preprocessing with an RNN classifier, enabling efficient music copyright detection without relying on metadata.</li>
+                </ul>
+            </div>
+            <div class="skills-grid">
+                <div>
+                    <h4>Languages</h4>
+                    <p>C, C++, Python, Rust, GoLang, Shell Scripting, Verilog, HTML5, CSS3.</p>
+                </div>
+                <div>
+                    <h4>Tools & Technologies</h4>
+                    <p>Apache Spark, Kafka, React JS, Tensorflow, Keras, SQL, Mongo DB, Git, Docker.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="content-section animate-on-scroll">
+            <h2>// Projects</h2>
+            <div class="project-grid">
+                </div>
+        </section>
+        
+        <section id="contact" class="content-section animate-on-scroll">
+            <h2>// Get In Touch</h2>
+            <form id="contact-form">
+                <p>Interested in collaborating? Send me a message!</p>
+                <div class="form-group">
+                    <input type="email" id="email_id" name="email_id" placeholder="Your Email Address" required>
+                    <button type="submit">Send</button>
+                </div>
+                <div id="form-message"></div>
+            </form>
+            <div class="social-links">
+                <a href="mailto:rsssai44@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/shanmukha-sai-r-s-134049253/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/sssai44" target="_blank">GitHub</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Designed & Built by R S Shanmukha Sai | 2025</p>
+    </footer>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+            <div id="modalTechStack"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

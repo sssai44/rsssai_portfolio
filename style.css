@@ -1,0 +1,357 @@
+/* --- Variable Definitions & Global Styles --- */
+/* --- Variable Definitions & Global Styles --- */
+/* --- Variable Definitions & Global Styles --- */
+:root {
+    --bg-color: #1a2c28;               /* A very dark, desaturated green slate background */
+    --primary-color: #243832;           /* A slightly lighter dark green for cards */
+    --secondary-color: #304940;          /* A lighter green for hover effects */
+    --text-color: #c8d8d2;              /* Main text - pale, desaturated greenish-white */
+    --accent-color: #9cc4b5;             /* The main "pale green" for headings and links */
+    --subtle-text: #7a9a90;              /* Dimmer green for less important text */
+    --border-color: #3a534a;              /* A subtle border color */
+    --font-family: 'Roboto Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    line-height: 1.6;
+}
+
+/* --- Navigation Bar --- */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(26, 44, 40, 0.8); 
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem 10%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav a {
+    color: var(--subtle-text);
+    text-decoration: none;
+    margin: 0 1.5rem;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+}
+
+/* --- Main Content & Sections --- */
+main {
+    padding: 0 10%;
+}
+
+.content-section {
+    padding: 6rem 0;
+    border-bottom: 1px solid var(--border-color);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.content-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.content-section h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    margin-bottom: 2.5rem;
+    color: var(--accent-color);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    font-weight: 400;
+    margin: 0;
+}
+
+.hero-text .subtitle {
+    font-size: 1.5rem;
+    color: var(--subtle-text);
+    font-weight: 300;
+}
+
+.typing-cursor {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    from, to { color: transparent; }
+    50% { color: var(--subtle-text); }
+}
+
+/* --- About Section --- */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--border-color);
+}
+
+.about-container p {
+    flex: 1;
+    max-width: 800px;
+    text-align: justify; /* Add this line */
+}
+
+/* --- Experience & Skills Section --- */
+.experience-item {
+    margin-bottom: 2rem;
+}
+
+.experience-item h3 {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+.experience-item .company {
+    font-size: 1rem;
+    color: var(--subtle-text);
+    margin-bottom: 0.5rem;
+}
+
+.experience-item ul {
+    list-style-position: inside;
+}
+
+.experience-item li {
+    text-align: justify;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.skills-grid h4 {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+/* --- Projects Section --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    background-color: var(--primary-color);
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.project-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.project-card p {
+    font-size: 0.9rem;
+    color: var(--subtle-text);
+}
+
+/* --- Project Modal --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--primary-color);
+    margin: 10% auto;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    width: 80%;
+    max-width: 700px;
+    position: relative;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-button {
+    color: var(--subtle-text);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: var(--accent-color);
+}
+
+#modalTechStack span {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    padding: 0.3rem 0.7rem;
+    border-radius: 5px;
+    margin: 0.5rem 0.5rem 0 0;
+    font-size: 0.8rem;
+}
+
+/* --- Contact Section --- */
+#contact-form {
+    max-width: 600px;
+}
+
+.form-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+#contact-form input {
+    flex-grow: 1;
+    padding: 0.8rem;
+    font-family: var(--font-family);
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+#contact-form button {
+    padding: 0.8rem 1.5rem;
+    font-family: var(--font-family);
+    background-color: var(--accent-color); /* The pale green for the button background */
+    color: var(--bg-color); /* The very dark background color for the text for contrast */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+#contact-form button:hover {
+    background-color: #cccccc;
+}
+
+#form-message {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.social-links {
+    margin-top: 3rem;
+}
+
+.social-links a {
+    color: var(--subtle-text);
+    text-decoration: none;
+    margin-right: 2rem;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    color: var(--subtle-text);
+    font-size: 0.9rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    main {
+        padding: 0 5%;
+    }
+
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-text .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .modal-content {
+        width: 90%;
+        margin: 20% auto;
+    }
+    nav {
+        padding: 1rem;
+        justify-content: space-around; /* This will spread the links out evenly */
+    }
+
+    nav a {
+        margin: 0 0.2rem; /* Reduces the space between links */
+        font-size: 0.85rem; /* Makes the font slightly smaller to fit */
+    }    
+}
